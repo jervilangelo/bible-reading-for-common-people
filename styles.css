@@ -240,11 +240,11 @@ body:focus-within .logo-reveal { display: none; }
   .hero-symbol.arrow:hover svg { transform: translateX(4px) scaleX(1.07); }
   .hero-symbol.speech:hover svg { transform: scale(1.10, .96); }
 }
-.hero-symbol.bulb { left: 13%; top: 42%; --symbol-size: 13%; --float-duration: 6.4s; --float-delay: -1.2s; --float-x: 2px; --float-y: -5px; }
-.hero-symbol.question { left: 22%; top: 12%; --symbol-size: 11%; --float-duration: 7.1s; --float-delay: -3.6s; --float-x: -3px; --float-y: 4px; }
-.hero-symbol.arrow { left: 86%; top: 55%; --symbol-size: 13%; --float-duration: 5.8s; --float-delay: -2.4s; --float-x: 4px; --float-y: -3px; }
-.hero-symbol.cross { left: 78%; top: 19%; --symbol-size: 12%; --float-duration: 8.6s; --float-delay: -1.7s; --float-x: 0px; --float-y: -4px; }
-.hero-symbol.speech { left: 19%; top: 77%; --symbol-size: 12%; --float-duration: 7.7s; --float-delay: -5.1s; --float-x: -2px; --float-y: -5px; }
+.hero-symbol.bulb { left: 17%; top: 32%; --symbol-size: 13%; --float-duration: 6.4s; --float-delay: -1.2s; --float-x: 2px; --float-y: -5px; }
+.hero-symbol.question { left: 20%; top: 65%; --symbol-size: 11%; --float-duration: 7.1s; --float-delay: -3.6s; --float-x: -3px; --float-y: 4px; }
+.hero-symbol.arrow { left: 83%; top: 36%; --symbol-size: 13%; --float-duration: 5.8s; --float-delay: -2.4s; --float-x: 4px; --float-y: -3px; }
+.hero-symbol.cross { left: 50%; top: calc(12% - 26px); --symbol-size: 12%; --float-duration: 8.6s; --float-delay: -1.7s; --float-x: 0px; --float-y: -4px; }
+.hero-symbol.speech { left: 81%; top: 70%; --symbol-size: 12%; --float-duration: 7.7s; --float-delay: -5.1s; --float-x: -2px; --float-y: -5px; }
 
 .getting-started { background: var(--section); border-block: 1px solid var(--rule); padding-block: clamp(3.1rem, 7vw, 5.75rem); }
 .getting-started ul { margin: 1.25rem 0 0; padding-inline-start: 1.25rem; max-width: 64ch; }
@@ -399,6 +399,7 @@ details[open] .prompt-symbol { animation: settle 400ms ease-out both; }
 
 @media (max-width: 26rem) {
   .hero-grid { gap: .45rem; }
+  .plate { margin-block-start: 1.6rem; }
   .guide-header { column-gap: .85rem; }
   .prompt h3 { letter-spacing: .09em; }
 }
