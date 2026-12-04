@@ -47,13 +47,6 @@
   --accent: #795723;
   --rule: #d7cbbb;
   --brand-logo: url("assets/logos/logo-light.svg");
-  --plate-rule: #cdbd9f;
-  --plate-tick: #a58a5d;
-  --book-cover: #b89a70;
-  --book-stack: #dfcfb4;
-  --book-page: #fff9eb;
-  --book-page-facing: #f7edd9;
-  --book-edge: #89683d;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -183,12 +176,6 @@ body:focus-within .logo-reveal { display: none; }
 
 .hero-grid { display: grid; align-items: center; gap: 1rem; padding-block: clamp(2.65rem, 6vw, 5.25rem) 2.4rem; }
 .hero-copy { min-width: 0; }
-.hero-logo {
-  width: clamp(36px, 4vw, 52px);
-  aspect-ratio: 216 / 296;
-  margin-bottom: .9rem;
-  background: var(--brand-logo) center / contain no-repeat;
-}
 .hero h1 { font-size: clamp(3.15rem, 11vw, 6rem); letter-spacing: -.025em; text-wrap: balance; }
 .byline { margin-block: 1.05rem 1.35rem; color: var(--accent); font-size: .91rem; font-weight: 600; letter-spacing: .085em; }
 .hero blockquote {
@@ -201,8 +188,18 @@ body:focus-within .logo-reveal { display: none; }
   line-height: 1.6;
 }
 .plate { position: relative; isolation: isolate; width: min(100%, 35rem); aspect-ratio: 500 / 410; justify-self: center; }
-.book { width: 100%; height: 100%; }
-.book-page { transform-origin: 50% 65%; animation: leaf 900ms 100ms both; }
+.hero-logo {
+  position: absolute;
+  left: 50%;
+  top: 51%;
+  width: 41%;
+  aspect-ratio: 216 / 296;
+  transform: translate(-50%, -50%);
+  background: var(--brand-logo) center / contain no-repeat;
+  animation: hero-float 7.5s ease-in-out infinite var(--play);
+  --float-x: 0px;
+  --float-y: -8px;
+}
 .hero-symbol, .prompt-symbol {
   display: grid;
   place-items: center;
@@ -213,10 +210,12 @@ body:focus-within .logo-reveal { display: none; }
 }
 .hero-symbol {
   position: absolute;
-  width: clamp(44px, 15%, 84px);
+  width: clamp(44px, var(--symbol-size), 76px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
+  animation: hero-float var(--float-duration) var(--float-delay) ease-in-out infinite var(--play);
 }
+.hero-symbol:is(:hover, :focus-visible, :active) { animation-play-state: paused; }
 .hero-symbol svg, .prompt-symbol svg { overflow: visible; }
 .hero-symbol svg { width: 79%; transition: transform 240ms ease; }
 .hero-symbol:active:not(.cross) { scale: .96; }
@@ -241,11 +240,11 @@ body:focus-within .logo-reveal { display: none; }
   .hero-symbol.arrow:hover svg { transform: translateX(4px) scaleX(1.07); }
   .hero-symbol.speech:hover svg { transform: scale(1.10, .96); }
 }
-.hero-symbol.bulb { left: 17%; top: 44%; }
-.hero-symbol.question { left: 29%; top: 23%; }
-.hero-symbol.arrow { left: 71%; top: 23%; }
-.hero-symbol.cross { left: 50%; top: 15%; }
-.hero-symbol.speech { left: 83%; top: 44%; }
+.hero-symbol.bulb { left: 13%; top: 42%; --symbol-size: 13%; --float-duration: 6.4s; --float-delay: -1.2s; --float-x: 2px; --float-y: -5px; }
+.hero-symbol.question { left: 22%; top: 12%; --symbol-size: 11%; --float-duration: 7.1s; --float-delay: -3.6s; --float-x: -3px; --float-y: 4px; }
+.hero-symbol.arrow { left: 86%; top: 55%; --symbol-size: 13%; --float-duration: 5.8s; --float-delay: -2.4s; --float-x: 4px; --float-y: -3px; }
+.hero-symbol.cross { left: 78%; top: 19%; --symbol-size: 12%; --float-duration: 8.6s; --float-delay: -1.7s; --float-x: 0px; --float-y: -4px; }
+.hero-symbol.speech { left: 19%; top: 77%; --symbol-size: 12%; --float-duration: 7.7s; --float-delay: -5.1s; --float-x: -2px; --float-y: -5px; }
 
 .getting-started { background: var(--section); border-block: 1px solid var(--rule); padding-block: clamp(3.1rem, 7vw, 5.75rem); }
 .getting-started ul { margin: 1.25rem 0 0; padding-inline-start: 1.25rem; max-width: 64ch; }
@@ -356,7 +355,7 @@ details[open] .prompt-symbol { animation: settle 400ms ease-out both; }
 .speech details[open] .prompt-symbol { animation-name: pop; }
 
 @keyframes enter { from { opacity: .55; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@keyframes leaf { from { transform: skewY(-5deg) scaleX(.93); } to { transform: none; } }
+@keyframes hero-float { 0%, 100% { translate: 0 0; } 50% { translate: var(--float-x) var(--float-y); } }
 @keyframes drift { 0%, 100% { transform: translateY(0); } 48% { transform: translateY(-4px); } }
 @keyframes curious { 0%, 22%, 68%, 100% { transform: rotate(0); } 39% { transform: rotate(-8deg); } 54% { transform: rotate(6deg); } }
 @keyframes dot { 0%, 32%, 62%, 100% { transform: translateY(0); } 45% { transform: translateY(3px); } }
