@@ -29,7 +29,7 @@
   --muted: #b0ada6;
   --accent: #d3b17d;
   --rule: #302b24;
-  --reveal-logo: url("assets/logos/logo-dark.svg");
+  --brand-logo: url("assets/logos/logo-dark.svg");
   --display: "Instrument Serif", Georgia, serif;
   --body: "Source Sans 3", system-ui, sans-serif;
   --edge: clamp(1.3rem, 5vw, 4rem);
@@ -46,7 +46,7 @@
   --muted: #574c3f;
   --accent: #795723;
   --rule: #d7cbbb;
-  --reveal-logo: url("assets/logos/logo-light.svg");
+  --brand-logo: url("assets/logos/logo-light.svg");
   --plate-rule: #cdbd9f;
   --plate-tick: #a58a5d;
   --book-cover: #b89a70;
@@ -128,14 +128,14 @@ body, .getting-started, .scripture {
   position: relative;
   width: min(112px, 31vw, 25vh);
   aspect-ratio: 216 / 296;
-  background: var(--reveal-logo) center / contain no-repeat;
+  background: var(--brand-logo) center / contain no-repeat;
   animation: mark-in 160ms ease-out both;
 }
 .logo-reveal-mark::after {
   content: "";
   position: absolute;
   inset: 0;
-  mask: var(--reveal-logo) center / contain no-repeat;
+  mask: var(--brand-logo) center / contain no-repeat;
   background: linear-gradient(108deg, transparent 38%, #fff5d4e0 50%, transparent 62%) 130% center / 260% 100% no-repeat;
   animation: mark-sweep 420ms 75ms ease-in-out both;
 }
@@ -183,6 +183,12 @@ body:focus-within .logo-reveal { display: none; }
 
 .hero-grid { display: grid; align-items: center; gap: 1rem; padding-block: clamp(2.65rem, 6vw, 5.25rem) 2.4rem; }
 .hero-copy { min-width: 0; }
+.hero-logo {
+  width: clamp(36px, 4vw, 52px);
+  aspect-ratio: 216 / 296;
+  margin-bottom: .9rem;
+  background: var(--brand-logo) center / contain no-repeat;
+}
 .hero h1 { font-size: clamp(3.15rem, 11vw, 6rem); letter-spacing: -.025em; text-wrap: balance; }
 .byline { margin-block: 1.05rem 1.35rem; color: var(--accent); font-size: .91rem; font-weight: 600; letter-spacing: .085em; }
 .hero blockquote {
