@@ -1,3 +1,4 @@
+# GitHub Pages serves this copy under the project path. Crawlers read robots.txt at the host root.
 User-agent: *
 Allow: /
 Sitemap: https://jervilangelo.github.io/bible-reading-for-common-people/sitemap.xml

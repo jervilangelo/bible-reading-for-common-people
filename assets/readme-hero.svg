@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-labelledby="title">
+  <title id="title">The open Bible logo with the cross at the top and four reading symbols alongside</title>
+  <style>
+    .float { animation: drift var(--duration) var(--delay, 0s) ease-in-out infinite; }
+    .flourish { opacity: .42; }
+    @keyframes drift { 50% { transform: translate(var(--x), var(--y)); } }
+    @media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+  </style>
+  <rect width="640" height="300" rx="6" fill="#080808"/>
+  <defs>
+<symbol id="art-bulb" viewBox="0 0 100 100">
+      <g class="rays" fill="none" stroke="#bd9761" stroke-width="1.8" stroke-linecap="round">
+        <path d="M50 8v7M25 17l5 6M14 39l7 2m54-24-5 6m16 16-7 2"/>
+      </g>
+      <g class="glyph" fill="none" stroke="#dfba7e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M29 42a21 21 0 1 1 34 16q-5 5-5 10H42q0-5-5-10-8-7-8-16Z" fill="#282015"/>
+        <path d="M39 42q0-8 8-11m0 36-3-20 6 4 6-4-3 20" stroke-width="1.7"/>
+        <path d="M42 68h16v8l-4 5h-8l-4-5Zm1 7h14"/>
+      </g>
+    </symbol>
+<symbol id="art-question" viewBox="0 0 100 100">
+      <path class="flourish" d="M20 42h7m48-11 5-5m-3 35 6 2" fill="none" stroke="#aa9983" stroke-width="1.6" stroke-linecap="round"/>
+      <g class="glyph" fill="none" stroke="#ded3bf" stroke-width="3.2" stroke-linecap="round">
+        <path d="M33 35c0-9 8-15 18-15s17 6 17 14c0 8-5 11-11 15-5 4-8 7-8 14"/>
+        <circle class="question-dot" cx="49" cy="75" r="2.7" fill="#ded3bf" stroke="none"/>
+      </g>
+    </symbol>
+<symbol id="art-arrow" viewBox="0 0 100 100">
+      <path class="flourish" d="M13 38h20M9 50h14m-8 12h18" fill="none" stroke="#9c8f7b" stroke-width="1.8" stroke-linecap="round"/>
+      <path class="glyph" d="M32 50h47M61 32l18 18-18 18" fill="none" stroke="#d4c6ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+<symbol id="art-cross" viewBox="0 0 100 100">
+      <g class="halo" fill="none" stroke="#b1874e" stroke-width="1.4">
+        <circle cx="50" cy="49" r="32" opacity=".53"/>
+        <path d="M50 9v4m0 72v4M10 49h4m72 0h4M22 21l3 3m50 50 3 3m0-56-3 3M25 74l-3 3" stroke-linecap="round"/>
+      </g>
+      <path class="glyph" d="M45 21h10v19h17v10H55v30H45V50H28V40h17Z" fill="#332819" stroke="#dbb577" stroke-width="2.3" stroke-linejoin="round"/>
+    </symbol>
+<symbol id="art-speech" viewBox="0 0 100 100">
+      <path class="flourish" d="M80 24l5-4m0 11h6" fill="none" stroke="#a79b89" stroke-width="1.6" stroke-linecap="round"/>
+      <g class="glyph" stroke-linejoin="round">
+        <path d="M23 30h54a6 6 0 0 1 6 6v23a6 6 0 0 1-6 6H49L29 76V65h-6a6 6 0 0 1-6-6V36a6 6 0 0 1 6-6Z" fill="#1e1c19" stroke="#d7cdbc" stroke-width="2.7"/>
+        <g class="dots" fill="#d7cdbc"><circle cx="36" cy="47" r="2.6"/><circle cx="50" cy="47" r="2.6"/><circle cx="64" cy="47" r="2.6"/></g>
+      </g>
+    </symbol>
+  </defs>
+  <g class="float" style="--duration:7.5s;--x:0px;--y:-8px">
+    <svg x="247" y="72" width="146" height="200" viewBox="92 122 216 296">
+<g id="symbol">
+    <path d="M176.82 293.79L106.06 274.83M177.83 290.82L108.29 262.01M180.96 285.39L115.68 235.3M183.03 283.03L121.2 221.2M185.39 280.96L128.27 206.51M190.82 277.83L148.44 175.51M193.79 276.82L162.36 159.53M196.87 276.21L179.43 143.73M203.13 276.21L220.57 143.73M206.21 276.82L237.64 159.53M209.18 277.83L251.56 175.51M214.61 280.96L271.73 206.51M216.97 283.03L278.8 221.2M219.04 285.39L284.32 235.3M222.17 290.82L291.71 262.01M223.18 293.79L293.94 274.83" fill="none" stroke="#f1e8d6" stroke-width="1.0" stroke-linecap="round"/>
+    <path d="M179.22 288L119.23 253.37M188 279.22L141.72 199.05M200 276L200 137.73M212 279.22L258.28 199.05M220.78 288L280.77 253.37" fill="none" stroke="#c8a367" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M119.23 247.57L123.43 253.37L119.23 259.17L115.03 253.37ZM141.72 193.25L145.92 199.05L141.72 204.85L137.52 199.05ZM200 131.33L204.6 137.73L200 144.13L195.4 137.73ZM258.28 193.25L262.48 199.05L258.28 204.85L254.08 199.05ZM280.77 247.57L284.97 253.37L280.77 259.17L276.57 253.37Z" fill="#c8a367"/>
+    <path d="M102 303L102 356C140 351 176 355 200 372C224 355 260 351 298 356L298 303" fill="none" stroke="#c8a367" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M198 312C176 296 142 294 110 300L110 350C142 346 176 346 198 360ZM186.58 316.37C168.74 308.2 146.12 306.42 123.52 308.97L123.52 311.27C146.12 308.72 168.74 310.5 186.58 318.67ZM186.58 324.37C168.74 316.2 146.12 314.42 123.52 316.97L123.52 319.27C146.12 316.72 168.74 318.5 186.58 326.67ZM186.58 332.37C168.74 324.2 146.12 322.42 123.52 324.97L123.52 327.27C146.12 324.72 168.74 326.5 186.58 334.67ZM186.58 340.37C168.74 332.2 146.12 330.42 123.52 332.97L123.52 335.27C146.12 332.72 168.74 334.5 186.58 342.67ZM202 312C224 296 258 294 290 300L290 350C258 346 224 346 202 360ZM213.42 316.37C231.26 308.2 253.88 306.42 276.48 308.97L276.48 311.27C253.88 308.72 231.26 310.5 213.42 318.67ZM213.42 324.37C231.26 316.2 253.88 314.42 276.48 316.97L276.48 319.27C253.88 316.72 231.26 318.5 213.42 326.67ZM213.42 332.37C231.26 324.2 253.88 322.42 276.48 324.97L276.48 327.27C253.88 324.72 231.26 326.5 213.42 334.67ZM213.42 340.37C231.26 332.2 253.88 330.42 276.48 332.97L276.48 335.27C253.88 332.72 231.26 334.5 213.42 342.67Z" fill="#f1e8d6" fill-rule="evenodd"/>
+    <path d="M193.5 364H206.5V408L200 400L193.5 408Z" fill="#c8a367"/>
+  </g>
+    </svg>
+  </g>
+  <g transform="translate(181 108)">
+    <g class="float" style="--duration:6.4s;--delay:-1.2s;--x:2px;--y:-5px">
+      <circle r="25" fill="#11100e" stroke="#4b4031"/>
+      <use href="#art-bulb" x="-19.75" y="-19.75" width="39.5" height="39.5"/>
+    </g>
+  </g>
+  <g transform="translate(203 216)">
+    <g class="float" style="--duration:7.1s;--delay:-3.6s;--x:-3px;--y:4px">
+      <circle r="22" fill="#11100e" stroke="#4b4031"/>
+      <use href="#art-question" x="-17.38" y="-17.38" width="34.76" height="34.76"/>
+    </g>
+  </g>
+  <g transform="translate(459 120)">
+    <g class="float" style="--duration:5.8s;--delay:-2.4s;--x:4px;--y:-3px">
+      <circle r="25" fill="#11100e" stroke="#4b4031"/>
+      <use href="#art-arrow" x="-19.75" y="-19.75" width="39.5" height="39.5"/>
+    </g>
+  </g>
+  <g transform="translate(320 37)">
+    <g class="float" style="--duration:8.6s;--delay:-1.7s;--x:0px;--y:-4px">
+      <circle r="23" fill="#11100e" stroke="#4b4031"/>
+      <use href="#art-cross" x="-18.17" y="-18.17" width="36.34" height="36.34"/>
+    </g>
+  </g>
+  <g transform="translate(440 231)">
+    <g class="float" style="--duration:7.7s;--delay:-5.1s;--x:-2px;--y:-5px">
+      <circle r="23" fill="#11100e" stroke="#4b4031"/>
+      <use href="#art-speech" x="-18.17" y="-18.17" width="36.34" height="36.34"/>
+    </g>
+  </g>
+</svg>

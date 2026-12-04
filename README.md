@@ -1,18 +1,57 @@
-# Bible Reading for Common People
+﻿<div align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme-hero.png">
+    <img src="assets/readme-hero.svg" width="640" alt="Open Bible logo with the cross above and four reading symbols on either side">
+  </picture>
 
-An illustrated digital edition of James Bryner Chu’s guide to reading Scripture individually or in a group. This project preserves the original resource and makes it available independently of Notion.
+  <h1>Bible Reading for Common People</h1>
 
-[Read Bible Reading for Common People](https://jervilangelo.github.io/bible-reading-for-common-people/)
+  <p>A guide by James Bryner Chu for reading Scripture on your own or with others.</p>
 
-The five animated symbols lead to the original reading prompts. Each set of notes opens independently, and readers can expand all notes and the site respects the system reduced-motion preference. The guide works with a keyboard, and the individual notes remain available with JavaScript disabled.
+  <a href="https://jervilangelo.github.io/bible-reading-for-common-people/"><img src="assets/read-guide.svg" alt="Read the Guide" width="172" height="44"></a>
+</div>
 
-## Local development
+## About the guide
 
-Open `index.html` in a browser, or run `python -m http.server 8000` from the repository and visit `http://localhost:8000/`. The site uses HTML, CSS, and JavaScript with no build step. GitHub Pages serves the repository root from `main`.
+Bible Reading for Common People offers five prompts for paying attention to a Bible passage, asking questions about it, and responding to what you read. This digital edition preserves Chu’s guide and its notes for individual and group Bible study.
 
-## Credits and rights
+## The Swedish Method of Bible Reading
 
-- **Original resource** by James Bryner Chu, based on the Swedish Method of Bible Reading.
-- **Digital implementation** by Jervil Angelo De Leon.
-- **Code and new illustrations** are available under the [MIT License](LICENSE). James Bryner Chu’s original writing and the original QR image are excluded from that license. No license for reuse of that material is granted here.
-- **Typefaces** use the SIL Open Font License. See the notices for [Instrument Serif](assets/instrument-serif-OFL.txt) and [Source Sans 3](assets/sourcesans3-OFL.txt).
+The Swedish Method uses simple symbols to guide a close reading of a passage and give a group a shared way to discuss it. Chu adapted the method for his church’s Coram Deo Groups. His guide starts with prayer and a first reading of the passage before going through the five prompts. [Read Chu’s account of the adaptation](https://jbrynerchu.medium.com/in-praise-of-reformed-small-groups-c7eaba94fef).
+
+## The five reading symbols
+
+| Symbol | What it means in the guide |
+| --- | --- |
+| [Light bulb](https://jervilangelo.github.io/bible-reading-for-common-people/#light-bulb) | Something that shines from the passage and draws your attention, such as a verse or an overall theme. |
+| [Question mark](https://jervilangelo.github.io/bible-reading-for-common-people/#question-mark) | Something difficult to understand or something that sparks a question about the text. |
+| [Right arrow](https://jervilangelo.github.io/bible-reading-for-common-people/#right-arrow) | A specific, realistic personal application from the passage that you can carry out in the coming week with God’s grace. |
+| [Cross](https://jervilangelo.github.io/bible-reading-for-common-people/#cross) | How the passage bears witness to Christ and gives a glimpse of the glory of God and the Gospel. |
+| [Speech bubble](https://jervilangelo.github.io/bible-reading-for-common-people/#speech-bubble) | Pray for specific friends or loved ones and share what you learned with them. |
+
+## Website features
+
+- Animated symbols link directly to each reading prompt.
+- Notes for individual and group reading open independently or all at once.
+- Light and dark themes, keyboard navigation, and support for reduced motion.
+- A downloadable QR code for sharing the guide.
+
+## Preview
+
+<img src="assets/readme-preview.webp" width="768" alt="Dark-theme website preview with the guide title, opening quotation, and floating reading symbols">
+
+## Technology and local development
+
+The site uses HTML, CSS, JavaScript, and SVG, with no build step. GitHub Pages serves it from `main`.
+
+Open `index.html` directly to read the guide. To preview the complete experience over HTTP, run `python -m http.server 8000` from the repository and open `http://localhost:8000/`.
+
+## Authorship and acknowledgments
+
+- **Original reading guide** by James Bryner Chu.
+- **Methodological foundation** from the Swedish Method of Bible Reading.
+- **Digital design and implementation** by Jervil Angelo De Leon.
+
+## License and copyright
+
+The code and new illustrations are available under the [MIT License](LICENSE). James Bryner Chu’s original writing and the original Notion QR artwork are excluded from the MIT license. No reuse license for that material is granted here. The typefaces are distributed under the SIL Open Font License. See the notices for [Instrument Serif](assets/instrument-serif-OFL.txt) and [Source Sans 3](assets/sourcesans3-OFL.txt).
