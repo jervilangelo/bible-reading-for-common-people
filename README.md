@@ -7,8 +7,6 @@
 
   <h1>Bible Reading for Common People</h1>
 
-  <p>A guide by James Bryner Chu for reading Scripture on your own or with others.</p>
-
   <a href="https://jervilangelo.github.io/bible-reading-for-common-people/"><img src="assets/read-guide.svg" alt="Read the Guide" width="172" height="44"></a>
 </div>
 
