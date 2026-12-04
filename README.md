@@ -1,5 +1,6 @@
-﻿<div align="center">
+<div align="center">
   <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/readme-hero-dark.png">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme-hero.png">
     <img src="assets/readme-hero.svg" width="640" alt="Open Bible logo with the cross above and four reading symbols on either side">
   </picture>
@@ -14,10 +15,6 @@
 ## About the guide
 
 Bible Reading for Common People offers five prompts for paying attention to a Bible passage, asking questions about it, and responding to what you read. This digital edition preserves Chu’s guide and its notes for individual and group Bible study.
-
-## The Swedish Method of Bible Reading
-
-The Swedish Method uses simple symbols to guide a close reading of a passage and give a group a shared way to discuss it. Chu adapted the method for his church’s Coram Deo Groups. His guide starts with prayer and a first reading of the passage before going through the five prompts. [Read Chu’s account of the adaptation](https://jbrynerchu.medium.com/in-praise-of-reformed-small-groups-c7eaba94fef).
 
 ## The five reading symbols
 
@@ -49,7 +46,6 @@ Open `index.html` directly to read the guide. To preview the complete experience
 ## Authorship and acknowledgments
 
 - **Original reading guide** by James Bryner Chu.
-- **Methodological foundation** from the Swedish Method of Bible Reading.
 - **Digital design and implementation** by Jervil Angelo De Leon.
 
 ## License and copyright
