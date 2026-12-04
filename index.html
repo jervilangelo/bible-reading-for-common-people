@@ -125,19 +125,37 @@
           <div class="hero-logo" aria-hidden="true">
             <svg class="hero-light" viewBox="92 122 216 296" focusable="false">
               <defs>
-                <radialGradient id="hero-light-air" cx="50%" cy="71%" fx="50%" fy="85%">
-                  <stop offset="0" style="stop-color: var(--light-air)" stop-opacity=".72"/>
-                  <stop offset=".42" style="stop-color: var(--light-air)" stop-opacity=".27"/>
-                  <stop offset="1" style="stop-color: var(--light-air)" stop-opacity="0"/>
-                </radialGradient>
-                <radialGradient id="hero-light-source">
-                  <stop offset="0" style="stop-color: var(--light-source)" stop-opacity=".96"/>
-                  <stop offset=".38" style="stop-color: var(--light-source)" stop-opacity=".58"/>
-                  <stop offset="1" style="stop-color: var(--light-air)" stop-opacity="0"/>
-                </radialGradient>
+                <!-- The logo's page outlines include cutouts for the printed lines. -->
+                <path id="hero-page-surface" d="M198 312C176 296 142 294 110 300L110 350C142 346 176 346 198 360ZM186.58 316.37C168.74 308.2 146.12 306.42 123.52 308.97L123.52 311.27C146.12 308.72 168.74 310.5 186.58 318.67ZM186.58 324.37C168.74 316.2 146.12 314.42 123.52 316.97L123.52 319.27C146.12 316.72 168.74 318.5 186.58 326.67ZM186.58 332.37C168.74 324.2 146.12 322.42 123.52 324.97L123.52 327.27C146.12 324.72 168.74 326.5 186.58 334.67ZM186.58 340.37C168.74 332.2 146.12 330.42 123.52 332.97L123.52 335.27C146.12 332.72 168.74 334.5 186.58 342.67ZM202 312C224 296 258 294 290 300L290 350C258 346 224 346 202 360ZM213.42 316.37C231.26 308.2 253.88 306.42 276.48 308.97L276.48 311.27C253.88 308.72 231.26 310.5 213.42 318.67ZM213.42 324.37C231.26 316.2 253.88 314.42 276.48 316.97L276.48 319.27C253.88 316.72 231.26 318.5 213.42 326.67ZM213.42 332.37C231.26 324.2 253.88 322.42 276.48 324.97L276.48 327.27C253.88 324.72 231.26 326.5 213.42 334.67ZM213.42 340.37C231.26 332.2 253.88 330.42 276.48 332.97L276.48 335.27C253.88 332.72 231.26 334.5 213.42 342.67Z" fill-rule="evenodd"/>
+                <clipPath id="hero-above-pages">
+                  <path d="M92 122H308V300H290C258 294 224 296 202 312H198C176 296 142 294 110 300H92Z"/>
+                </clipPath>
+                <linearGradient id="hero-page-light" x2="0" y2="1">
+                  <stop offset="0" style="stop-color: var(--light-source)" stop-opacity=".57"/>
+                  <stop offset="1" style="stop-color: var(--light-air)" stop-opacity=".25"/>
+                </linearGradient>
+                <linearGradient id="hero-light-rays" gradientUnits="userSpaceOnUse" x1="0" y1="148" x2="0" y2="308">
+                  <stop offset="0" style="stop-color: var(--light-air)" stop-opacity="0"/>
+                  <stop offset=".4" style="stop-color: var(--light-air)" stop-opacity=".13"/>
+                  <stop offset=".8" style="stop-color: var(--light-air)" stop-opacity=".39"/>
+                  <stop offset="1" style="stop-color: var(--light-source)" stop-opacity=".62"/>
+                </linearGradient>
+                <filter id="hero-ray-feather" filterUnits="userSpaceOnUse" x="76" y="115" width="248" height="225">
+                  <feGaussianBlur stdDeviation="5"/>
+                </filter>
               </defs>
-              <ellipse cx="200" cy="247" rx="82" ry="79" fill="url(#hero-light-air)"/>
-              <ellipse cx="200" cy="306" rx="35" ry="17" fill="url(#hero-light-source)"/>
+              <g clip-path="url(#hero-above-pages)">
+                <g fill="url(#hero-light-rays)" filter="url(#hero-ray-feather)">
+                  <path d="M109 320Q109 234 99 192Q132 208 151 315Z" opacity=".62"/>
+                  <path d="M126 319Q124 231 120 159Q154 174 170 316Z"/>
+                  <path d="M156 319Q154 217 158 148Q187 176 193 319Z" opacity=".83"/>
+                  <path d="M192 324Q179 252 188 181Q211 209 217 324Z" opacity=".54"/>
+                  <path d="M210 321Q221 220 236 155Q254 180 250 319Z"/>
+                  <path d="M241 318Q261 223 272 177Q280 211 272 319Z" opacity=".8"/>
+                  <path d="M267 319Q292 235 301 207Q308 229 292 319Z" opacity=".64"/>
+                </g>
+              </g>
+              <use href="#hero-page-surface" fill="url(#hero-page-light)"/>
             </svg>
           </div>
 
