@@ -135,13 +135,30 @@ button { font: inherit; color: inherit; }
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
 }
+.hero-symbol svg, .prompt-symbol svg { overflow: visible; }
 .hero-symbol svg { width: 79%; transition: transform 240ms ease; }
-.hero-symbol:hover, .prompt summary:hover .prompt-symbol { background: #211b14; border-color: #a88a5f; }
-.hero-symbol:active { scale: .96; }
-.hero-symbol.bulb:hover { box-shadow: 0 0 20px #c48e4038; }
-.hero-symbol.question:hover svg { transform: rotate(-9deg); }
-.hero-symbol.arrow:hover svg { transform: translateX(4px) scaleX(1.07); }
-.hero-symbol.speech:hover svg { transform: scale(1.10, .96); }
+.hero-symbol:active:not(.cross) { scale: .96; }
+
+.bulb { --glow-color: #ffd287ac; --glow-bloom: #edb35a50; }
+.cross { --glow-color: #ffdb98c4; --glow-bloom: #e5a94d69; }
+.arrow { --glow-color: #f3d9a9b8; --glow-bloom: #b8955c58; }
+
+.hero-symbol:is(:focus-visible, :active), .prompt summary:is(:focus-visible, :active) .prompt-symbol {
+  --symbol-highlight: var(--glow-color, #dbcaab80);
+  --symbol-bloom: var(--glow-bloom, #b59b6433);
+  --flourish: 1;
+}
+
+@media (hover: hover) {
+  .hero-symbol:hover, .prompt summary:hover .prompt-symbol {
+    --symbol-highlight: var(--glow-color, #dbcaab80);
+    --symbol-bloom: var(--glow-bloom, #b59b6433);
+    --flourish: 1;
+  }
+  .hero-symbol.question:hover svg { transform: rotate(-9deg); }
+  .hero-symbol.arrow:hover svg { transform: translateX(4px) scaleX(1.07); }
+  .hero-symbol.speech:hover svg { transform: scale(1.10, .96); }
+}
 .hero-symbol.bulb { left: 17%; top: 44%; }
 .hero-symbol.question { left: 29%; top: 23%; }
 .hero-symbol.arrow { left: 71%; top: 23%; }
@@ -198,9 +215,22 @@ details[open] .chevron { margin-top: .19rem; transform: rotate(225deg); }
 }
 
 .scripture { background: var(--section); border-block: 1px solid var(--rule); padding-block: clamp(3.5rem, 8vw, 6.75rem); }
-.scripture blockquote { position: relative; max-width: 38ch; padding-top: 1.35rem; font: 400 clamp(2rem, 4vw, 3.2rem)/1.16 var(--display); }
+.scripture blockquote {
+  position: relative;
+  max-width: 36ch;
+  padding-top: 1.6rem;
+  font: 400 clamp(1.8rem, 1.25rem + 1.65vw, 2.75rem)/1.24 var(--display);
+  letter-spacing: .008em;
+}
 .scripture blockquote::before { content: ""; position: absolute; top: 0; left: 0; width: 42px; border-top: 1px solid var(--accent); }
-.scripture blockquote strong { font-weight: 600; }
+.scripture blockquote strong { font-weight: 400; }
+.scripture-reference {
+  display: block;
+  margin-top: .9rem;
+  color: var(--accent);
+  font: 600 .92rem/1.45 var(--body);
+  letter-spacing: .045em;
+}
 .share { padding-block: clamp(3rem, 7vw, 5rem) 2rem; }
 .share h2 { max-width: 26ch; font-size: clamp(2.2rem, 4vw, 3.15rem); }
 .share figure { margin: 1.4rem 0 2rem; }
@@ -223,7 +253,12 @@ details[open] .chevron { margin-top: .19rem; transform: rotate(225deg); }
 #art-speech .dots circle:nth-child(2) { animation-delay: .17s; }
 #art-speech .dots circle:nth-child(3) { animation-delay: .34s; }
 .flourish { opacity: var(--flourish, .42); transition: opacity 240ms ease; }
-.hero-symbol:hover, .prompt summary:hover .prompt-symbol, .prompt details[open] .prompt-symbol { --flourish: 1; }
+.prompt details[open] .prompt-symbol { --flourish: 1; }
+.glyph, #art-arrow .flourish {
+  filter: drop-shadow(0 0 2px var(--symbol-highlight, transparent))
+          drop-shadow(0 0 5px var(--symbol-bloom, transparent));
+  transition: filter 420ms cubic-bezier(.2, .65, .35, 1), opacity 240ms ease;
+}
 .prompt .prompt-symbol { --play: paused; }
 .prompt.is-visible .prompt-symbol { --play: running; }
 .prompt.is-visible.is-arriving .prompt-symbol { animation: settle 520ms ease-out both; }
@@ -233,7 +268,6 @@ details[open] .prompt-symbol { animation: settle 400ms ease-out both; }
 .arrow details[open] .prompt-symbol { animation-name: nudge; }
 .cross details[open] .prompt-symbol { animation-name: illuminate; }
 .speech details[open] .prompt-symbol { animation-name: pop; }
-.hero-symbol.cross:hover, .cross summary:hover .prompt-symbol { box-shadow: 0 0 0 5px #a97a3d30; }
 
 @keyframes enter { from { opacity: .55; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes leaf { from { transform: skewY(-5deg) scaleX(.93); } to { transform: none; } }
@@ -252,6 +286,8 @@ details[open] .prompt-symbol { animation: settle 400ms ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   :root { --motion: 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero-symbol:is(.question, .arrow, .speech):hover svg { transform: none; }
+  .hero-symbol:active:not(.cross) { scale: 1; }
 }
 
 @media (min-width: 43rem) {
@@ -260,15 +296,25 @@ details[open] .prompt-symbol { animation: settle 400ms ease-out both; }
   .prompt-symbol { top: 1.8rem; width: 66px; }
 }
 
-@media (min-width: 53rem) {
+@media (min-width: 53rem), (min-width: 46rem) and (orientation: landscape) {
   .hero-grid {
     grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
     gap: clamp(2rem, 5vw, 5rem);
-    min-height: calc(100svh - 4.05rem - 1px);
+    min-height: min(calc(100svh - 4.05rem - 1px), 58rem);
     padding-block: 4.25rem;
   }
   .hero h1 { font-size: clamp(4rem, 6.6vw, 6.25rem); }
   .hero blockquote { font-size: 1.15rem; }
+}
+
+@media (orientation: landscape) and (max-height: 38rem) {
+  .hero-grid { padding-block: clamp(2rem, 7vh, 3.5rem); }
+}
+
+@media (max-width: 26rem) {
+  .hero-grid { gap: .45rem; }
+  .guide-header { column-gap: .85rem; }
+  .prompt h3 { letter-spacing: .09em; }
 }
 
 @media print {
