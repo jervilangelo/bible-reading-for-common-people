@@ -29,7 +29,11 @@
   --muted: #b0ada6;
   --accent: #d3b17d;
   --rule: #302b24;
-  --brand-logo: url("assets/logos/logo-dark.svg");
+  --brand-logo-dark: url("assets/logos/logo-dark.svg");
+  --brand-logo-light: url("assets/logos/logo-light.svg");
+  --brand-logo: var(--brand-logo-dark);
+  --light-air: #edaf61;
+  --light-source: #fff3d7;
   --display: "Instrument Serif", Georgia, serif;
   --body: "Source Sans 3", system-ui, sans-serif;
   --edge: clamp(1.3rem, 5vw, 4rem);
@@ -46,7 +50,23 @@
   --muted: #574c3f;
   --accent: #795723;
   --rule: #d7cbbb;
-  --brand-logo: url("assets/logos/logo-light.svg");
+  --brand-logo: var(--brand-logo-light);
+  --symbol-face: #f5ebd9;
+  --symbol-rim: #cbb690;
+  --symbol-detail: #8a7458;
+  --symbol-bulb-rays: #8f6a34;
+  --symbol-bulb-ink: #77511f;
+  --symbol-bulb-fill: #f5dda8;
+  --symbol-question-ink: #66523b;
+  --symbol-arrow-trail: #897151;
+  --symbol-arrow-ink: #72552d;
+  --symbol-cross-halo: #98703b;
+  --symbol-cross-fill: #efdaac;
+  --symbol-cross-ink: #7e5425;
+  --symbol-speech-fill: #f3e3c7;
+  --symbol-speech-ink: #68543d;
+  --light-air: #c18b3f;
+  --light-source: #fffdf1;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -195,19 +215,44 @@ body:focus-within .logo-reveal { display: none; }
   width: 41%;
   aspect-ratio: 216 / 296;
   transform: translate(-50%, -50%);
-  background: var(--brand-logo) center / contain no-repeat;
   animation: hero-float 7.5s ease-in-out infinite var(--play);
   --float-x: 0px;
   --float-y: -8px;
 }
+.hero-logo::before,
+.hero-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--brand-logo-dark) center / contain no-repeat;
+  transition: opacity 240ms ease;
+}
+.hero-logo::after {
+  background-image: var(--brand-logo-light);
+  opacity: 0;
+}
+[data-theme="light"] .hero-logo::before { opacity: 0; }
+[data-theme="light"] .hero-logo::after { opacity: 1; }
+.hero-light {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .65;
+  animation: page-radiance 6.8s ease-in-out infinite var(--play);
+}
+.hero-light stop { transition: stop-color 240ms ease; }
 .hero-symbol, .prompt-symbol {
   display: grid;
   place-items: center;
-  border: 1px solid #4b4031;
+  border: 1px solid var(--symbol-rim, #4b4031);
   border-radius: 50%;
-  background: #11100e;
+  background: var(--symbol-face, #11100e);
   transition: box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease, scale 180ms ease;
 }
+:where([stroke^="var("], [fill^="var("]) { transition: stroke 240ms ease, fill 240ms ease; }
 .hero-symbol {
   position: absolute;
   width: clamp(44px, var(--symbol-size), 76px);
@@ -338,12 +383,12 @@ details[open] .chevron { margin-top: .19rem; transform: rotate(225deg); }
 #art-speech .dots circle { animation: chat 2.8s ease-in-out infinite var(--play); }
 #art-speech .dots circle:nth-child(2) { animation-delay: .17s; }
 #art-speech .dots circle:nth-child(3) { animation-delay: .34s; }
-.flourish { opacity: var(--flourish, .42); transition: opacity 240ms ease; }
+.flourish { opacity: var(--flourish, .42); transition: opacity 240ms ease, stroke 240ms ease; }
 .prompt details[open] .prompt-symbol { --flourish: 1; }
 .glyph, #art-arrow .flourish {
   filter: drop-shadow(0 0 2px var(--symbol-highlight, transparent))
           drop-shadow(0 0 5px var(--symbol-bloom, transparent));
-  transition: filter 420ms cubic-bezier(.2, .65, .35, 1), opacity 240ms ease;
+  transition: filter 420ms cubic-bezier(.2, .65, .35, 1), opacity 240ms ease, stroke 240ms ease, fill 240ms ease;
 }
 .prompt .prompt-symbol { --play: paused; }
 .prompt.is-visible .prompt-symbol { --play: running; }
@@ -357,6 +402,7 @@ details[open] .prompt-symbol { animation: settle 400ms ease-out both; }
 
 @keyframes enter { from { opacity: .55; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes hero-float { 0%, 100% { translate: 0 0; } 50% { translate: var(--float-x) var(--float-y); } }
+@keyframes page-radiance { 0%, 100% { opacity: .37; } 50% { opacity: 1; } }
 @keyframes drift { 0%, 100% { transform: translateY(0); } 48% { transform: translateY(-4px); } }
 @keyframes curious { 0%, 22%, 68%, 100% { transform: rotate(0); } 39% { transform: rotate(-8deg); } 54% { transform: rotate(6deg); } }
 @keyframes dot { 0%, 32%, 62%, 100% { transform: translateY(0); } 45% { transform: translateY(3px); } }
