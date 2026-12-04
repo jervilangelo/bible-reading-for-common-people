@@ -1,6 +1,27 @@
 const prompts = [...document.querySelectorAll(".prompt")];
 const notes = prompts.map((prompt) => prompt.querySelector("details"));
 const expand = document.querySelector(".expand-control");
+const themeToggle = document.querySelector(".theme-toggle");
+const root = document.documentElement;
+const themeColor = document.querySelector('meta[name="theme-color"]');
+
+function updateThemeControl() {
+  themeToggle.setAttribute("aria-label", root.dataset.theme === "light" ? "Switch to dark mode" : "Switch to light mode");
+}
+
+themeToggle.hidden = false;
+updateThemeControl();
+themeToggle.addEventListener("click", () => {
+  const theme = root.dataset.theme === "light" ? "dark" : "light";
+  root.dataset.theme = theme;
+  updateThemeControl();
+  themeColor.content = getComputedStyle(root).getPropertyValue("--paper").trim();
+  try {
+    localStorage.setItem("reading-theme", theme);
+  } catch {
+    // The active theme still works when storage is unavailable.
+  }
+});
 
 function updateExpandControl() {
   expand.textContent = notes.every((note) => note.open) ? "Collapse all notes" : "Expand all notes";

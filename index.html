@@ -6,6 +6,16 @@
   <title>Bible Reading for Common People</title>
   <meta name="description" content="An illustrated edition of James Bryner Chu&#8217;s five-prompt guide to reading Scripture alone or with a group.">
   <meta name="theme-color" content="#080808">
+  <script>
+    try {
+      if (localStorage.getItem("reading-theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+        document.querySelector('meta[name="theme-color"]').content = "#faf6ed";
+      }
+    } catch {
+      // Keep the default theme if storage is unavailable.
+    }
+  </script>
   <link rel="canonical" href="https://jervilangelo.github.io/bible-reading-for-common-people/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,6 +45,7 @@
   <script defer src="reading.js"></script>
 </head>
 <body>
+  <div class="logo-reveal" aria-hidden="true"><div class="logo-reveal-mark"></div></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -81,6 +92,14 @@
         <img src="assets/favicon.svg" width="30" height="30" alt="">
         Bible Reading for Common People
       </a>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode" hidden>
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>
+        </svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M20.6 15.2A8.7 8.7 0 0 1 8.8 3.4 9 9 0 1 0 20.6 15.2Z"/>
+        </svg>
+      </button>
     </div>
   </header>
   <main id="main">
@@ -95,14 +114,14 @@
         <nav class="plate motion-zone" aria-label="Jump to a reading prompt" data-enter>
 
           <svg class="book" viewBox="0 0 500 410" aria-hidden="true">
-            <ellipse cx="250" cy="201" rx="219" ry="172" fill="none" stroke="#2d261c" stroke-width="1"/>
-            <path d="M66 247h368M250 100v66" fill="none" stroke="#322a20" stroke-width="1"/>
-            <path d="M28 247h13m418 0h13M250 22v14m0 330v13" fill="none" stroke="#6e583b" stroke-width="1"/>
+            <ellipse cx="250" cy="201" rx="219" ry="172" fill="none" stroke="var(--plate-rule, #2d261c)" stroke-width="1"/>
+            <path d="M66 247h368M250 100v66" fill="none" stroke="var(--plate-rule, #322a20)" stroke-width="1"/>
+            <path d="M28 247h13m418 0h13M250 22v14m0 330v13" fill="none" stroke="var(--plate-tick, #6e583b)" stroke-width="1"/>
             <g stroke-linecap="round" stroke-linejoin="round">
-              <path d="M79 218q91-18 171 30 80-48 171-30l17 91q-102-9-188 27-86-36-188-27Z" fill="#0e0d0c" stroke="#8c704a" stroke-width="1.8"/>
-              <path d="M88 207q91-20 162 38 71-58 162-38l17 93q-97-8-179 30-82-38-179-30Z" fill="#211a13" stroke="#6d5537" stroke-width="1.4"/>
-              <path d="M95 195q91-18 155 46v78q-71-43-173-28Z" fill="#141210" stroke="#c2a475" stroke-width="1.8"/>
-              <path class="book-page" d="M405 195q-91-18-155 46v78q71-43 173-28Z" fill="#191510" stroke="#c2a475" stroke-width="1.8"/>
+              <path d="M79 218q91-18 171 30 80-48 171-30l17 91q-102-9-188 27-86-36-188-27Z" fill="var(--book-cover, #0e0d0c)" stroke="#8c704a" stroke-width="1.8"/>
+              <path d="M88 207q91-20 162 38 71-58 162-38l17 93q-97-8-179 30-82-38-179-30Z" fill="var(--book-stack, #211a13)" stroke="#6d5537" stroke-width="1.4"/>
+              <path d="M95 195q91-18 155 46v78q-71-43-173-28Z" fill="var(--book-page, #141210)" stroke="var(--book-edge, #c2a475)" stroke-width="1.8"/>
+              <path class="book-page" d="M405 195q-91-18-155 46v78q71-43 173-28Z" fill="var(--book-page-facing, #191510)" stroke="var(--book-edge, #c2a475)" stroke-width="1.8"/>
               <path d="M101 212q74-10 134 36m-137-22q74-9 137 34m-140-20q75-7 140 32m-143-18q79-6 143 30m-146-16q69-5 125 19m51-39q60-46 134-36m-134 48q63-43 137-34m-137 46q65-39 140-32m-140 44q64-36 143-30m-122 33q56-24 125-19" fill="none" stroke="#826d4e" stroke-width="1.05"/>
               <path d="M254 317v31l9-6 8 4v-34Z" fill="#765637" stroke="#b99668" stroke-width="1.2"/>
             </g>
@@ -192,19 +211,24 @@
     </section>
     <div class="scripture">
       <div class="reading">
-        <blockquote id="1a724c5d-282d-43bd-9084-798b383e48b2"><strong><em>‘My sheep hear my voice, and I know them, and they follow me. I give them eternal life, and they will never perish, and no one will snatch them out of my hand.’<span class="scripture-reference"> (John 10:27-29)</span></em></strong></blockquote>
+        <blockquote id="1a724c5d-282d-43bd-9084-798b383e48b2"><strong><em>‘My sheep hear my voice, and I know them, and they follow me. I give them eternal life, and they will never perish, and no one will snatch them out of my hand.’<span class="scripture-reference"> John 10:27-29</span></em></strong></blockquote>
       </div>
     </div>
     <section class="reading share" aria-labelledby="694addcf-62e4-4f0c-95b4-70db207a8257">
     <h2 id="694addcf-62e4-4f0c-95b4-70db207a8257" class="subheading">Want to share <strong>Bible Reading for Common People </strong>with other common people? Share this QR code!</h2>
     <p id="ebf4ce8a-d3d2-4ac8-8691-b33a5570f8d8" class="blank" aria-hidden="true"></p>
-    <figure id="58442b06-7b22-46a1-bf26-536be16917fb"><img src="assets/qr.png" width="300" height="373" alt="Scan me: Bible Reading for Common People QR code"></figure>
+    <figure id="58442b06-7b22-46a1-bf26-536be16917fb">
+      <img src="assets/qr.png" width="720" height="720" alt="QR code for Bible Reading for Common People">
+      <figcaption class="qr-links">
+        <a href="https://jervilangelo.github.io/bible-reading-for-common-people/">Open website</a>
+        <a href="assets/qr.png" download="bible-reading-qr.png">Download QR code</a>
+      </figcaption>
+    </figure>
     <p id="2ba7584e-3fe3-465b-9143-b0ef61c6d3d5" class="blank" aria-hidden="true"></p>
     <p id="8ea3d438-5845-4dba-90a6-13d7110f56c1" class="blank" aria-hidden="true"></p>
     <p id="da97580c-833a-4aa2-af2c-88845ccc559a" class="blank" aria-hidden="true"></p>
     <p id="19c8424b-e006-497c-bb10-759778c55542" class="blank" aria-hidden="true"></p>
     <p id="9af61017-dc56-4f2b-9869-de85d6339803" class="blank" aria-hidden="true"></p>
-    <p id="a4221fb0-c15f-408f-9c7a-5e8f83764675">[Prepared by James Bryner Chu. This version: 10262022]</p>
     <p id="6d2354e9-61f5-417d-bd3b-b6e78947c224" class="blank" aria-hidden="true"></p>
     </section>
   </main>

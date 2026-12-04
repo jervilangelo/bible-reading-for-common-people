@@ -14,5 +14,5 @@ Open `index.html` in a browser, or run `python -m http.server 8000` from the rep
 
 - **Original resource** by James Bryner Chu, based on the Swedish Method of Bible Reading.
 - **Digital implementation** by Jervil Angelo De Leon.
-- **Code and new illustrations** are available under the [MIT License](LICENSE). James Bryner Chu’s original writing and the original QR image are excluded from that license. No license for reuse of that material is granted here. The original QR still points to the Notion edition.
+- **Code and new illustrations** are available under the [MIT License](LICENSE). James Bryner Chu’s original writing and the original QR image are excluded from that license. No license for reuse of that material is granted here.
 - **Typefaces** use the SIL Open Font License. See the notices for [Instrument Serif](assets/instrument-serif-OFL.txt) and [Source Sans 3](assets/sourcesans3-OFL.txt).
