@@ -12,7 +12,7 @@
 
 ## About the guide
 
-Bible Reading for Common People offers five prompts for paying attention to a Bible passage, asking questions about it, and responding to what you read. This digital edition preserves Chu’s guide and its notes for individual and group Bible study.
+Bible Reading for Common People offers five prompts for paying attention to a Bible passage, asking questions about it, and responding to what you read. This digital edition preserves its guide and its notes for individual and group Bible study.
 
 ## The five reading symbols
 
