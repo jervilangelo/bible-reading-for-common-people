@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jervilangelo.github.io/bible-reading-for-common-people/sitemap.xml
