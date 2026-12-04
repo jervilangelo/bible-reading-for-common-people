@@ -1,8 +1,6 @@
 const prompts = [...document.querySelectorAll(".prompt")];
 const notes = prompts.map((prompt) => prompt.querySelector("details"));
 const expand = document.querySelector(".expand-control");
-const motion = document.querySelector(".motion-control");
-const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 
 function updateExpandControl() {
   expand.textContent = notes.every((note) => note.open) ? "Collapse all notes" : "Expand all notes";
@@ -15,34 +13,6 @@ expand.addEventListener("click", () => {
   updateExpandControl();
 });
 for (const note of notes) note.addEventListener("toggle", updateExpandControl);
-
-let reduceMotion = false;
-try {
-  reduceMotion = localStorage.getItem("reading-reduce-motion") === "true";
-} catch {
-  // The motion control still works for this visit when browser storage is unavailable.
-}
-
-function updateMotionControl() {
-  const reduced = reduceMotion || motionPreference.matches;
-  document.documentElement.dataset.motion = reduced ? "reduced" : "full";
-  motion.setAttribute("aria-pressed", String(reduced));
-  motion.disabled = motionPreference.matches;
-  motion.textContent = motionPreference.matches ? "Motion reduced by system" : "Reduce motion";
-}
-
-motion.hidden = false;
-motion.addEventListener("click", () => {
-  reduceMotion = !reduceMotion;
-  try {
-    localStorage.setItem("reading-reduce-motion", String(reduceMotion));
-  } catch {
-    // The current preference is still applied below.
-  }
-  updateMotionControl();
-});
-motionPreference.addEventListener("change", updateMotionControl);
-updateMotionControl();
 
 if ("IntersectionObserver" in window) {
   const entered = new WeakSet();
